@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: stg_movies
+    description: "Silver layer - Cleaned and standardized Indian cinema data"
+    columns:
+      - name: movie_id
+        description: "IMDb movie identifier (Primary Key)"
+        tests:
+          - not_null
+          - unique
+          
+      - name: movie_name
+        description: "Title of the movie (cleaned)"
+        tests:
+          - not_null
+          
+      - name: release_year
+        description: "Release year as INTEGER (extracted from text like '2018 Video')"
+        tests:
+          - not_null
+          
+      - name: duration_minutes
+        description: "Duration in minutes as INTEGER"
+        
+      - name: imdb_rating
+        description: "IMDb rating (0-10) as FLOAT"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 10
+              where: "imdb_rating IS NOT NULL"
+              
+      - name: vote_count
+        description: "Number of votes as INTEGER"
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              where: "vote_count IS NOT NULL"
+              
+      - name: genre
+        description: "Full genre string (cleaned)"
+        
+      - name: primary_genre
+        description: "Primary genre (first genre from list)"
+        
+      - name: language
+        description: "Language code (lowercase, cleaned)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['hindi', 'tamil', 'telugu', 'malayalam', 'kannada', 'bengali', 
+                       'marathi', 'gujarati', 'punjabi', 'urdu', 'assamese', 'odia',
+                       'konkani', 'nepali', 'tulu', 'bhojpuri', 'haryanvi', 'rajasthani', 'sanskrit']
+              
+      - name: decade
+        description: "Decade (e.g., 1990, 2000, 2010)"
+        
+      - name: era
+        description: "Cinema era (Silent Era, Golden Age, Modern Era, Contemporary)"
+        tests:
+          - accepted_values:
+              values: ['Silent Era', 'Golden Age', 'Modern Era', 'Contemporary', 'Unknown']
+              
+      - name: duration_category
+        description: "Duration category (Short, Medium, Long, Epic)"
+        tests:
+          - accepted_values:
+              values: ['Short', 'Medium', 'Long', 'Epic', 'Unknown']
+              
+      - name: rating_category
+        description: "Rating category (Poor, Average, Good, Excellent, Not Rated)"
+        tests:
+          - accepted_values:
+              values: ['Poor', 'Average', 'Good', 'Excellent', 'Not Rated']
+              
+      - name: popularity_tier
+        description: "Popularity tier based on vote count"
+        tests:
+          - accepted_values:
+              values: ['Low', 'Medium', 'High', 'Very High', 'No Data']
+              
+      - name: language_category
+        description: "Regional language category"
+        tests:
+          - accepted_values:
+              values: ['North Indian', 'South Indian', 'East Indian', 'West Indian', 'Other']
+              
+      - name: is_complete
+        description: "Data quality flag - has all required fields"
+        tests:
+          - not_null
+          
+      - name: has_rating
+        description: "Data quality flag - has IMDb rating"
+        tests:
+          - not_null
+          
+      - name: has_votes
+        description: "Data quality flag - has vote count"
+        tests:
+          - not_null
+          
+      - name: loaded_at
+        description: "When the record was loaded into Bronze"
+        
+      - name: source_file
+        description: "Source CSV filename"
+        
+      - name: transformed_at
+        description: "When the record was transformed into Silver"
+        tests:
+          - not_null

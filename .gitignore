@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables
+.env
+.env.local
+config.py
+secrets.py
+
+# API Keys
+*_api_key.txt
+*.key
+
+# Data files
+*.csv
+*.json
+*.parquet
+raw_data/**/*.csv
+raw_data/**/*.json
+
+# Snowflake
+profiles.yml
+**/profiles.yml
+
+# dbt
+dbt_cartel/target/
+dbt_cartel/dbt_packages/
+dbt_cartel/logs/
+
+# Power BI
+*.pbix.tmp
+*.pbit
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

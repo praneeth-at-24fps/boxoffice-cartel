@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Bronze layer - Raw data from Snowflake"
+    database: boxoffice_cartel
+    schema: bronze
+    tables:
+      - name: indian_movies_raw
+        description: "Raw Indian cinema data - 45,372 movies across 19 languages (1913-2024)"
+        columns:
+          - name: id
+            description: "IMDb movie identifier (e.g., tt0398974)"
+              
+          - name: movie_name
+            description: "Title of the movie"
+              
+          - name: year
+            description: "Release year (VARCHAR - may contain '2018 Video', etc.)"
+            
+          - name: timing_min
+            description: "Duration (VARCHAR - may contain '134 min', etc.)"
+            
+          - name: rating
+            description: "IMDb rating (VARCHAR - may contain '-' for missing)"
+            
+          - name: votes
+            description: "Number of votes (VARCHAR - may contain '-' or '1,892')"
+            
+          - name: genre
+            description: "Movie genre(s)"
+            
+          - name: language
+            description: "Original language"
+              
+          - name: _loaded_at
+            description: "Timestamp when record was loaded"
+            
+          - name: _source_file
+            description: "Source CSV filename"

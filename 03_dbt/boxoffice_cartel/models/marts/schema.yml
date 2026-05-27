@@ -1,0 +1,154 @@
+version: 2
+
+models:
+  # Dimension: Language
+  - name: dim_language
+    description: "Language dimension with regional industry mapping"
+    columns:
+      - name: language_key
+        description: "Surrogate key (MD5 hash of language)"
+        tests:
+          - unique
+          - not_null
+      - name: language_code
+        description: "Language code (lowercase)"
+        tests:
+          - not_null
+      - name: regional_industry
+        description: "Regional film industry name (Bollywood, Kollywood, etc.)"
+
+  # Dimension: Genre
+  - name: dim_genre
+    description: "Genre dimension with categorization"
+    columns:
+      - name: genre_key
+        description: "Surrogate key (MD5 hash of primary_genre)"
+        tests:
+          - unique
+          - not_null
+      - name: primary_genre
+        description: "Primary genre classification"
+        tests:
+          - not_null
+
+  # Dimension: Time
+  - name: dim_time
+    description: "Time dimension with years, decades, and eras"
+    columns:
+      - name: time_key
+        description: "Surrogate key (MD5 hash of year)"
+        tests:
+          - unique
+          - not_null
+      - name: year
+        description: "Release year"
+        tests:
+          - not_null
+      - name: decade
+        description: "Decade (1910, 1920, ..., 2020)"
+      - name: era
+        description: "Cinema era (Silent Era, Golden Age, Modern Era, Contemporary)"
+
+  # Dimension: Rating
+  - name: dim_rating
+    description: "Rating category dimension"
+    columns:
+      - name: rating_key
+        description: "Surrogate key (MD5 hash of rating_category)"
+        tests:
+          - unique
+          - not_null
+      - name: rating_category
+        description: "Rating category (Poor, Average, Good, Excellent, Not Rated)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Poor', 'Average', 'Good', 'Excellent', 'Not Rated']
+
+  # Dimension: Popularity
+  - name: dim_popularity
+    description: "Popularity tier dimension based on vote counts"
+    columns:
+      - name: popularity_key
+        description: "Surrogate key (MD5 hash of popularity_tier)"
+        tests:
+          - unique
+          - not_null
+      - name: popularity_tier
+        description: "Popularity tier (Low, Medium, High, Very High, No Data)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Low', 'Medium', 'High', 'Very High', 'No Data']
+
+  # Fact: Movies
+  - name: fct_movies
+    description: "Central fact table with all movie metrics and foreign keys to dimensions"
+    columns:
+      - name: movie_key
+        description: "Surrogate key (MD5 hash of movie_id)"
+        tests:
+          - unique
+          - not_null
+      
+      - name: movie_id
+        description: "Business key - IMDb movie identifier"
+        tests:
+          - unique
+          - not_null
+      
+      - name: movie_name
+        description: "Movie title"
+        tests:
+          - not_null
+      
+      # Foreign Keys
+      - name: language_key
+        description: "Foreign key to DIM_LANGUAGE"
+        tests:
+          - relationships:
+              to: ref('dim_language')
+              field: language_key
+      
+      - name: genre_key
+        description: "Foreign key to DIM_GENRE"
+        tests:
+          - relationships:
+              to: ref('dim_genre')
+              field: genre_key
+      
+      - name: time_key
+        description: "Foreign key to DIM_TIME"
+        tests:
+          - relationships:
+              to: ref('dim_time')
+              field: time_key
+      
+      - name: rating_key
+        description: "Foreign key to DIM_RATING"
+        tests:
+          - relationships:
+              to: ref('dim_rating')
+              field: rating_key
+      
+      - name: popularity_key
+        description: "Foreign key to DIM_POPULARITY"
+        tests:
+          - relationships:
+              to: ref('dim_popularity')
+              field: popularity_key
+      
+      # Measures
+      - name: imdb_rating
+        description: "IMDb rating (0-10)"
+      
+      - name: vote_count
+        description: "Number of votes"
+      
+      - name: duration_minutes
+        description: "Movie duration in minutes"
+      
+      - name: release_year
+        description: "Release year"
+        tests:
+          - not_null
